@@ -3,173 +3,145 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101b27">
-  <meta name="description" content="FMCGLOBAL — Technology and infrastructure for connected spaces. เทคโนโลยีและโครงสร้างพื้นฐานสำหรับพื้นที่ที่เชื่อมต่อถึงกัน">
-  <title>FMCGLOBAL — Technology for connected spaces</title>
+  <meta name="theme-color" content="#192238">
+  <meta name="description" content="FMCGLOBAL connects networks, security, access control and smart building systems for modern projects.">
+  <title>FMCGLOBAL | Technology for every space</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root{--ink:#101b27;--ink2:#182633;--paper:#f4f2ec;--muted:#aeb8bb;--accent:#e0a25b;--line:rgba(244,242,236,.14);--white:#f7f7f2;--green:#b7d1c0}
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;background:var(--ink);color:var(--white);font-family:"DM Sans","IBM Plex Sans Thai",sans-serif}
-    body[lang="th"]{font-family:"IBM Plex Sans Thai","DM Sans",sans-serif}
-    a{color:inherit;text-decoration:none}
-    .shell{width:min(1180px,calc(100% - 48px));margin:auto}
-    .topbar{height:78px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
-    .brand{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:700;letter-spacing:.12em}
-    .brand-mark{display:grid;place-items:center;width:32px;height:32px;border:1px solid var(--accent);color:var(--accent);font-size:13px;letter-spacing:0}
-    nav{display:flex;align-items:center;gap:32px;font-size:12px;color:#c9d0ce}
-    nav a:hover{color:var(--accent)}
-    .lang{font:inherit;background:transparent;border:1px solid var(--line);color:var(--white);padding:8px 11px;cursor:pointer}
-    .hero{position:relative;min-height:650px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:50px;padding:90px 0 110px;overflow:hidden}
-    .hero:before{content:"";position:absolute;right:-165px;top:48px;width:560px;height:560px;border:1px solid rgba(224,162,91,.22);border-radius:50%;box-shadow:0 0 0 52px rgba(224,162,91,.035),0 0 0 105px rgba(224,162,91,.025)}
-    .hero-copy,.hero-art{position:relative;z-index:1}
-    .eyebrow{display:flex;align-items:center;gap:12px;color:var(--accent);font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
-    .eyebrow:before{content:"";width:30px;height:1px;background:var(--accent)}
-    h1{max-width:720px;margin:26px 0 22px;font-size:clamp(48px,7vw,88px);line-height:.99;letter-spacing:-.055em;font-weight:600}
-    h1 em{color:var(--accent);font-style:normal}
-    .lead{max-width:520px;color:#c0c9c7;font-size:16px;line-height:1.85}
-    .actions{display:flex;gap:14px;align-items:center;margin-top:36px}
-    .button{display:inline-flex;align-items:center;gap:20px;padding:14px 18px;background:var(--accent);color:var(--ink);font-size:12px;font-weight:700}
-    .button:hover{background:#efbd7a}
-    .text-link{font-size:12px;color:#d6dcda;padding:12px 4px}
-    .text-link span{color:var(--accent);padding-left:8px}
-    .hero-art{min-height:420px;display:grid;place-items:center}
-    .orbit{position:relative;width:min(100%,410px);aspect-ratio:1;border:1px solid rgba(244,242,236,.18);border-radius:50%;display:grid;place-items:center}
-    .orbit:before,.orbit:after{content:"";position:absolute;border:1px solid rgba(244,242,236,.11);border-radius:50%}
-    .orbit:before{inset:12%}.orbit:after{inset:25%}
-    .orbit-core{width:118px;height:118px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--ink);font-weight:700;font-size:15px;letter-spacing:.12em;box-shadow:0 0 80px rgba(224,162,91,.25)}
-    .orbit-node{position:absolute;width:112px;padding:13px 11px;border:1px solid rgba(244,242,236,.2);background:#14212d;text-align:center;font-size:10px;letter-spacing:.08em;color:#e4e8e4}
-    .orbit-node:before{content:"";display:block;width:7px;height:7px;background:var(--green);border-radius:50%;margin:0 auto 8px}
-    .node-a{top:7%;left:50%;transform:translateX(-50%)}
-    .node-b{right:-2%;top:44%}
-    .node-c{bottom:7%;left:50%;transform:translateX(-50%)}
-    .node-d{left:-2%;top:44%}
-    .hero-note{position:absolute;bottom:8px;right:0;color:#7e8e91;font-size:10px;letter-spacing:.1em}
-    .section{padding:100px 0;border-top:1px solid var(--line)}
-    .section-head{display:grid;grid-template-columns:.7fr 1.3fr;gap:70px;align-items:start;margin-bottom:54px}
-    .kicker{color:var(--accent);font-size:11px;letter-spacing:.16em;font-weight:700;text-transform:uppercase}
-    h2{font-size:clamp(34px,4vw,54px);line-height:1.08;letter-spacing:-.04em;margin:14px 0 0;font-weight:500}
-    .section-intro{max-width:560px;color:#b9c3c1;line-height:1.9;font-size:14px;margin:28px 0 0}
-    .cards{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-    .card{padding:26px 22px 30px 0;min-height:260px}
-    .card+.card{border-left:1px solid var(--line);padding-left:22px}
-    .card-no{color:var(--accent);font-size:11px;letter-spacing:.12em}
-    .card h3{font-size:19px;font-weight:500;margin:36px 0 12px}
-    .card p{font-size:12px;line-height:1.8;color:#aeb8bb;margin:0;max-width:230px}
-    .about{background:var(--paper);color:var(--ink)}
-    .about .section{border-color:rgba(16,27,39,.13)}
-    .about .kicker{color:#9c5c22}
-    .about .section-intro{color:#56636a}
-    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
-    .principles{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(16,27,39,.16);border:1px solid rgba(16,27,39,.16)}
-    .principle{background:var(--paper);padding:26px 22px;min-height:128px}
-    .principle strong{display:block;font-size:14px;font-weight:600;margin-bottom:9px}
-    .principle span{font-size:11px;color:#667277;line-height:1.65}
-    .statement{max-width:620px;font-size:clamp(24px,3.3vw,42px);line-height:1.35;letter-spacing:-.03em;margin:0}
-    .statement span{color:#a36228}
-    .contact{display:flex;justify-content:space-between;align-items:center;gap:30px}
-    .contact p{color:#b9c3c1;font-size:14px;line-height:1.8;max-width:470px}
-    .contact .button{white-space:nowrap}
-    footer{border-top:1px solid var(--line);padding:24px 0 34px;color:#829195;font-size:10px;letter-spacing:.04em}
-    .footer-row{display:flex;justify-content:space-between;gap:20px;align-items:center}
-    .footer-brand{color:#d9dfdc;font-weight:700;letter-spacing:.14em}
-    [data-lang="en"]{display:none}
-    body[lang="en"] [data-lang="th"]{display:none}
-    body[lang="en"] [data-lang="en"]{display:initial}
-    body[lang="en"] p[data-lang="en"],body[lang="en"] div[data-lang="en"],body[lang="en"] h1[data-lang="en"],body[lang="en"] h2[data-lang="en"],body[lang="en"] h3[data-lang="en"]{display:block}
-    @media(max-width:850px){nav{gap:18px}.hero{grid-template-columns:1fr;min-height:unset;padding:76px 0 80px;gap:20px}.hero-art{min-height:360px}.orbit{width:min(82vw,370px)}.hero-note{bottom:-2px}.section-head,.about-grid{grid-template-columns:1fr;gap:28px}.cards{grid-template-columns:1fr 1fr}.card:nth-child(3){border-left:0;padding-left:0;border-top:1px solid var(--line)}.card:nth-child(4){border-top:1px solid var(--line)}}
-    @media(max-width:580px){.shell{width:min(100% - 34px,1180px)}.topbar{height:68px}nav a{display:none}nav{gap:12px}.hero{padding:64px 0 72px}h1{font-size:54px}.lead{font-size:14px}.hero-art{min-height:315px}.orbit{width:min(82vw,320px)}.orbit-node{width:94px;font-size:8px;padding:10px 6px}.node-b{right:-7%}.node-d{left:-7%}.section{padding:72px 0}.section-head{margin-bottom:36px}.cards{grid-template-columns:1fr}.card,.card+.card{padding:22px 0;min-height:unset;border-left:0;border-top:1px solid var(--line)}.card h3{margin:18px 0 8px}.about-grid{gap:38px}.principles{grid-template-columns:1fr 1fr}.principle{padding:18px 14px;min-height:120px}.contact{align-items:flex-start;flex-direction:column}.footer-row{align-items:flex-start;flex-direction:column}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+    :root{--navy:#1a243a;--navy2:#27344e;--orange:#e9a34e;--orange2:#c77b28;--paper:#fff;--mist:#f2f4fa;--ink:#202b3a;--muted:#687385;--line:#e4e8ef;--green:#477b67}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:var(--ink);font-family:"DM Sans","IBM Plex Sans Thai",sans-serif}body.lang-th{font-family:"IBM Plex Sans Thai","DM Sans",sans-serif}
+    a{color:inherit;text-decoration:none}button,input{font:inherit}.wrap{width:min(1180px,calc(100% - 48px));margin:auto}
+    .masthead{display:flex;align-items:center;justify-content:space-between;min-height:108px;gap:28px}.brand{display:flex;align-items:center;gap:14px}.brand-logo{display:grid;place-items:center;width:56px;height:56px;background:var(--navy);color:#fff;font-size:25px;font-weight:700;letter-spacing:-.08em;border-radius:9px;position:relative}.brand-logo:after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:var(--orange);right:7px;top:7px}.brand-name{font-size:21px;font-weight:700;letter-spacing:.08em;color:var(--navy)}.brand-tag{font-size:10px;letter-spacing:.12em;color:#8190a0;text-transform:uppercase;margin-top:5px}
+    .mast-meta{display:flex;align-items:center;gap:18px;color:var(--muted);font-size:12px}.status-dot{display:inline-block;width:8px;height:8px;background:#5a9c7f;border-radius:50%;margin-right:7px}.language{border:1px solid var(--line);background:white;color:var(--navy);padding:9px 12px;border-radius:5px;cursor:pointer;font-size:11px;font-weight:700}
+    .nav-band{background:var(--navy);color:#fff}.nav-inner{display:flex;align-items:center;justify-content:space-between;min-height:58px}.nav-links{display:flex;align-items:center;gap:34px;font-size:12px}.nav-links a{opacity:.88}.nav-links a:hover{opacity:1;color:#ffc16d}.nav-cta{display:flex;align-items:center;gap:9px;color:#fff;font-size:11px;background:var(--navy2);padding:10px 13px;border-radius:4px}.nav-cta b{color:#ffc16d;font-size:15px}.menu-toggle{display:none}
+    .search-panel{background:var(--mist);padding:22px 0}.search-row{display:flex;align-items:center;justify-content:space-between;gap:24px}.search-copy{font-size:13px;color:#bf772b;font-weight:600}.search-box{display:flex;width:min(530px,100%);background:#fff;border:1px solid #d8deea;border-radius:6px;overflow:hidden}.search-box input{width:100%;padding:13px 14px;border:0;outline:0;color:var(--ink);font-size:12px}.search-box button{border:0;background:var(--orange);color:#fff;padding:0 18px;font-size:12px;font-weight:700;cursor:pointer}.search-box button:hover{background:var(--orange2)}
+    .hero{padding:38px 0 42px}.hero-banner{min-height:350px;background:linear-gradient(110deg,#f5f7fb 0%,#fff 52%,#f8f4ee 100%);border:1px solid #e8ebf1;border-radius:9px;overflow:hidden;display:grid;grid-template-columns:1.06fr .94fr;position:relative}.hero-text{padding:54px 0 48px 54px;z-index:1}.eyebrow{display:flex;align-items:center;gap:10px;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#a76826;font-weight:700}.eyebrow:before{content:"";width:24px;height:2px;background:var(--orange)}h1{margin:18px 0 13px;font-size:clamp(36px,4.5vw,58px);line-height:1.12;letter-spacing:-.045em;color:var(--navy);font-weight:600;max-width:600px}.hero-text p{font-size:14px;line-height:1.8;color:#687385;max-width:480px;margin:0}.hero-actions{display:flex;align-items:center;gap:17px;margin-top:25px}.primary-btn{display:inline-flex;align-items:center;gap:20px;padding:12px 16px;border-radius:4px;background:var(--navy);color:white;font-size:11px;font-weight:700}.primary-btn:hover{background:#344766}.quiet-link{font-size:11px;color:#6e7887}.quiet-link span{color:var(--orange2);margin-left:7px}
+    .hero-visual{position:relative;min-height:330px;display:flex;align-items:center;justify-content:center;padding:22px}.showcase{width:min(450px,100%);height:272px;position:relative}.showcase-bg{position:absolute;inset:12px 0 0 22px;background:#eceff6;border-radius:48% 52% 42% 58% / 46% 39% 61% 54%;transform:rotate(-5deg)}.device{position:absolute;filter:drop-shadow(0 17px 15px rgba(24,37,57,.16))}.terminal{left:38%;top:27px;width:108px;height:201px;background:#252d3b;border-radius:15px;border:6px solid #d8dbe1;padding:12px 9px}.terminal-screen{height:61px;background:linear-gradient(150deg,#5f96a4,#183a50);border-radius:4px;color:#e8fbf7;font-size:8px;text-align:center;padding-top:18px}.terminal-key{margin:12px auto 0;width:49px;height:49px;border:1px solid #82909b;border-radius:50%;box-shadow:inset 0 0 0 7px #303947}.terminal-base{margin:13px auto;width:42px;height:3px;background:#c2c8ce;border-radius:3px}
+    .camera{right:7%;top:43px;width:113px;height:78px;background:#f9fbfc;border:7px solid #d1d9e1;border-radius:18px 18px 28px 28px;transform:rotate(13deg)}.camera:before{content:"";position:absolute;left:24px;top:20px;width:43px;height:43px;border-radius:50%;background:radial-gradient(circle at 40% 38%,#9bc4c9 0 9%,#335b68 10% 31%,#172b3d 32% 58%,#101a2a 59%);border:4px solid #b1bdc8}.camera:after{content:"";position:absolute;right:-24px;top:19px;width:25px;height:27px;background:#c9d1d9;clip-path:polygon(0 0,100% 18%,100% 82%,0 100%)}
+    .barrier{right:17%;bottom:13px;width:180px;height:17px;background:#fff;border:3px solid #d6dce5;border-radius:11px;transform:rotate(-10deg)}.barrier:before{content:"";position:absolute;left:4px;top:4px;width:172px;height:7px;background:repeating-linear-gradient(115deg,#e54838 0 16px,#f8f8f5 16px 32px);border-radius:5px}.barrier-post{position:absolute;right:9%;bottom:35px;width:42px;height:95px;background:linear-gradient(90deg,#e8edf0,#fdfdfd 46%,#cbd3dd);border:2px solid #d2dae3;border-radius:8px}.barrier-post:before{content:"";position:absolute;top:15px;left:7px;width:24px;height:11px;border-radius:4px;background:#ecaa4d}.small-chip{position:absolute;left:8%;bottom:31px;padding:10px 12px;background:#fff;border:1px solid #e4e8ee;border-radius:6px;color:#667386;font-size:9px;box-shadow:0 9px 24px #24364a14}.small-chip b{display:block;color:var(--navy);font-size:11px;margin-top:4px}
+    .hero-cap{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:10px;color:#8791a0}.hero-cap strong{color:var(--navy);letter-spacing:.09em}
+    .section{padding:52px 0 60px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:25px}.section-label{color:#b5702d;font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase}.section h2{margin:8px 0 0;color:var(--navy);font-size:clamp(27px,3.1vw,38px);line-height:1.2;letter-spacing:-.035em;font-weight:600}.section-head p{color:#778293;font-size:12px;line-height:1.7;max-width:430px;margin:0}
+    .catalog{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.service-card{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:white;transition:transform .18s,box-shadow .18s}.service-card:hover{transform:translateY(-3px);box-shadow:0 14px 34px #1b2c4714}.service-art{height:153px;display:grid;place-items:center;background:linear-gradient(135deg,#f4f6fa,#eef1f8);position:relative;overflow:hidden}.service-art:before{content:"";position:absolute;width:180px;height:180px;border:1px solid #dfe5ef;border-radius:50%;left:calc(50% - 90px);top:calc(50% - 90px)}.service-art:after{content:"";position:absolute;width:122px;height:122px;border:1px solid #e2e7ef;border-radius:50%;left:calc(50% - 61px);top:calc(50% - 61px)}.art-icon{position:relative;z-index:1;width:78px;height:78px;background:white;border:1px solid #e2e7ef;border-radius:17px;display:grid;place-items:center;color:var(--navy);box-shadow:0 10px 25px #23324a14}.art-icon svg{width:40px;height:40px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.art-index{position:absolute;right:14px;top:13px;color:#8795a8;font-size:9px;letter-spacing:.1em;z-index:2}.service-copy{padding:17px 18px 18px}.service-copy h3{font-size:15px;color:var(--navy);margin:0 0 7px;font-weight:600}.service-copy p{font-size:11px;color:#778293;line-height:1.7;margin:0}.service-link{display:inline-block;margin-top:13px;color:#b56f2c;font-size:10px;font-weight:700}.service-link span{padding-left:6px}
+    .feature-band{background:var(--navy);color:#fff;padding:47px 0}.feature-inner{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}.feature-band .section-label{color:#ffc16d}.feature-band h2{color:white;margin:11px 0 12px}.feature-band p{font-size:12px;line-height:1.85;color:#c4ccda;max-width:540px;margin:0}.feature-points{display:grid;grid-template-columns:1fr 1fr;gap:10px}.point{display:flex;align-items:center;gap:12px;padding:15px 14px;border:1px solid #ffffff21;border-radius:6px;font-size:11px;color:#e8edf5}.point-icon{display:grid;place-items:center;width:28px;height:28px;background:#ffffff12;border-radius:50%;color:#ffc16d;font-weight:700}
+    .insights{background:#f7f8fb}.insights .section{padding-top:55px;padding-bottom:58px}.stories{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.story{background:white;border:1px solid #e6e9ef;border-radius:8px;overflow:hidden}.story-top{height:114px;background:linear-gradient(135deg,#e9edf5,#f8f1e7);position:relative;display:flex;align-items:center;justify-content:center}.story-top:before{content:"";width:56px;height:56px;border:1px solid #b6c0d0;border-radius:50%;box-shadow:0 0 0 13px #ffffff55,0 0 0 27px #ffffff33}.story-top span{position:absolute;font-size:9px;color:#7c8799;letter-spacing:.12em}.story-body{padding:15px 17px 17px}.story-body small{font-size:9px;color:#b5702d;letter-spacing:.12em}.story-body h3{font-size:14px;line-height:1.5;color:var(--navy);margin:8px 0}.story-body p{font-size:10px;line-height:1.7;color:#778293;margin:0}
+    .contact{background:#fff;padding:55px 0}.contact-card{border:1px solid #e3e8ef;border-radius:8px;background:linear-gradient(110deg,#f5f7fb,#fff);padding:30px 34px;display:flex;align-items:center;justify-content:space-between;gap:28px}.contact-card h2{font-size:26px;color:var(--navy);margin:7px 0}.contact-card p{font-size:11px;line-height:1.75;color:#758194;margin:0;max-width:560px}.contact-note{white-space:nowrap;color:#a76826;font-size:10px;font-weight:600;padding:12px 15px;border:1px solid #edcfaa;border-radius:4px;background:#fff9f0}
+    footer{background:#182238;color:#b8c1d0;padding:31px 0 20px;font-size:10px}.footer-top{display:flex;align-items:flex-start;justify-content:space-between;gap:30px;padding-bottom:25px;border-bottom:1px solid #ffffff1c}.footer-brand{font-size:14px;color:white;font-weight:700;letter-spacing:.12em}.footer-copy{max-width:380px;line-height:1.8;color:#aeb8c9}.footer-bottom{display:flex;justify-content:space-between;gap:20px;padding-top:17px;color:#8d9aaf}
+    .lang-en{display:none}body.lang-en .lang-th{display:none}body.lang-en .lang-en{display:inline}body.lang-en .search-copy.lang-en{display:block}
+    @media(max-width:820px){.masthead{min-height:86px}.nav-links{gap:18px}.hero-banner{grid-template-columns:1fr 1fr}.hero-text{padding-left:34px}.catalog{grid-template-columns:repeat(2,1fr)}.feature-inner{gap:28px}.stories{grid-template-columns:repeat(3,1fr)}}
+    @media(max-width:600px){.wrap{width:calc(100% - 32px)}.masthead{min-height:76px}.brand-logo{width:44px;height:44px;font-size:20px}.brand-name{font-size:17px}.brand-tag{font-size:8px}.mast-meta .availability{display:none}.nav-inner{min-height:52px}.menu-toggle{display:block;border:1px solid #ffffff3d;background:none;color:#fff;border-radius:4px;padding:7px 10px;cursor:pointer}.nav-links{display:none;position:absolute;top:128px;left:0;right:0;background:var(--navy);z-index:5;padding:16px 22px 20px;flex-direction:column;align-items:flex-start}.nav-links.open{display:flex}.nav-cta{font-size:10px;padding:8px 10px}.search-panel{padding:16px 0}.search-row{align-items:stretch;flex-direction:column;gap:11px}.search-copy{font-size:11px}.search-box input{padding:11px 12px}.hero{padding:20px 0 30px}.hero-banner{grid-template-columns:1fr}.hero-text{padding:31px 24px 5px}.hero-visual{min-height:254px;padding:4px 18px 14px}.showcase{height:225px;transform:scale(.85);transform-origin:center}.hero-cap{font-size:9px}.section{padding:40px 0 45px}.section-head{align-items:flex-start;flex-direction:column;gap:10px}.section-head p{font-size:11px}.catalog{grid-template-columns:1fr 1fr;gap:10px}.service-art{height:118px}.service-copy{padding:13px 12px}.service-copy h3{font-size:12px}.service-copy p{font-size:10px}.feature-band{padding:38px 0}.feature-inner{grid-template-columns:1fr;gap:22px}.point{padding:12px 10px;font-size:10px}.stories{grid-template-columns:1fr}.story{display:grid;grid-template-columns:108px 1fr}.story-top{height:100%;min-height:125px}.story-top:before{width:40px;height:40px;box-shadow:0 0 0 10px #ffffff55,0 0 0 20px #ffffff33}.story-body{padding:13px}.story-body h3{font-size:12px}.story-body p{font-size:10px}.contact{padding:40px 0}.contact-card{padding:23px 20px;align-items:flex-start;flex-direction:column;gap:16px}.contact-card h2{font-size:22px}.contact-note{white-space:normal}.footer-top,.footer-bottom{flex-direction:column}.footer-copy{font-size:10px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.service-card{transition:none}}
   </style>
 </head>
-<body lang="th">
-  <header class="shell topbar">
-    <a class="brand" href="#" aria-label="FMCGLOBAL home"><span class="brand-mark">F</span><span>FMCGLOBAL</span></a>
-    <nav aria-label="Main navigation">
-      <a href="#solutions"><span data-lang="th">โซลูชัน</span><span data-lang="en">Solutions</span></a>
-      <a href="#about"><span data-lang="th">เกี่ยวกับเรา</span><span data-lang="en">About</span></a>
-      <a href="#contact"><span data-lang="th">ติดต่อ</span><span data-lang="en">Contact</span></a>
-      <button class="lang" id="language-toggle" type="button" aria-label="Switch language">EN</button>
-    </nav>
+<body class="lang-th">
+  <header class="wrap masthead">
+    <a class="brand" href="#" aria-label="FMCGLOBAL home">
+      <span class="brand-logo">F<span style="color:#e9a34e">.</span></span>
+      <span><span class="brand-name">FMCGLOBAL</span><span class="brand-tag" style="display:block">Integrated technology solutions</span></span>
+    </a>
+    <div class="mast-meta"><span class="availability"><i class="status-dot"></i><span class="lang-th">พร้อมดูแลทุกโครงการ</span><span class="lang-en">Ready for your next project</span></span><button class="language" id="language-toggle" type="button" aria-label="Switch language">EN</button></div>
   </header>
-
+  <div class="nav-band">
+    <div class="wrap nav-inner">
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-label="Open menu">☰ <span class="lang-th">เมนู</span><span class="lang-en">Menu</span></button>
+      <nav class="nav-links" id="main-nav" aria-label="Main navigation">
+        <a href="#home"><span class="lang-th">หน้าแรก</span><span class="lang-en">Home</span></a>
+        <a href="#services"><span class="lang-th">สินค้าและบริการ</span><span class="lang-en">Solutions</span></a>
+        <a href="#about"><span class="lang-th">เกี่ยวกับ FMCGLOBAL</span><span class="lang-en">About us</span></a>
+        <a href="#knowledge"><span class="lang-th">สาระน่ารู้</span><span class="lang-en">Insights</span></a>
+      </nav>
+      <a class="nav-cta" href="#contact"><b>↗</b><span class="lang-th">พูดคุยเรื่องโครงการ</span><span class="lang-en">Discuss a project</span></a>
+    </div>
+  </div>
+  <section class="search-panel">
+    <div class="wrap search-row">
+      <div class="search-copy lang-th">ระบบเครือข่าย • ความปลอดภัย • การควบคุมการเข้าออก</div>
+      <div class="search-copy lang-en">Networks • Security • Access control</div>
+      <form class="search-box" id="solution-search" role="search">
+        <input id="search-input" type="search" placeholder="ค้นหาสินค้าและโซลูชัน" aria-label="Search solutions">
+        <button type="submit"><span class="lang-th">ค้นหา</span><span class="lang-en">Search</span></button>
+      </form>
+    </div>
+  </section>
   <main>
-    <section class="shell hero">
-      <div class="hero-copy">
-        <div class="eyebrow"><span data-lang="th">เทคโนโลยีที่เชื่อมทุกสิ่ง</span><span data-lang="en">Technology that brings systems together</span></div>
-        <h1 data-lang="th">ออกแบบพื้นที่<br><em>ให้เชื่อมต่อ</em></h1>
-        <h1 data-lang="en">Designing spaces<br><em>that connect</em></h1>
-        <p class="lead" data-lang="th">FMCGLOBAL ผสานระบบเครือข่าย ความปลอดภัย และเทคโนโลยีอาคาร ให้ทำงานร่วมกันอย่างเป็นระบบ ตั้งแต่แนวคิดจนถึงการใช้งานจริง</p>
-        <p class="lead" data-lang="en">FMCGLOBAL brings networks, security, and building technology together in one thoughtful system—from the first idea to everyday use.</p>
-        <div class="actions">
-          <a class="button" href="#solutions"><span data-lang="th">ค้นพบโซลูชัน</span><span data-lang="en">Explore solutions</span><span aria-hidden="true">↗</span></a>
-          <a class="text-link" href="#about"><span data-lang="th">รู้จัก FMCGLOBAL</span><span data-lang="en">Our approach</span><span aria-hidden="true">→</span></a>
+    <section class="wrap hero" id="home">
+      <div class="hero-banner">
+        <div class="hero-text">
+          <div class="eyebrow"><span class="lang-th">เทคโนโลยีสำหรับพื้นที่ที่เชื่อมต่อ</span><span class="lang-en">Technology for connected spaces</span></div>
+          <h1><span class="lang-th">โซลูชันเทคโนโลยี<br>สำหรับทุกโครงการ</span><span class="lang-en">Technology solutions<br>for every project</span></h1>
+          <p><span class="lang-th">ออกแบบและเชื่อมระบบเครือข่าย ความปลอดภัย และอาคารอัจฉริยะ ให้ตอบโจทย์การใช้งานจริงของแต่ละพื้นที่</span><span class="lang-en">We plan and connect networks, security, and smart building systems around the real needs of each space.</span></p>
+          <div class="hero-actions"><a class="primary-btn" href="#services"><span class="lang-th">ดูสินค้าและบริการ</span><span class="lang-en">Explore solutions</span><span>↗</span></a><a class="quiet-link" href="#about"><span class="lang-th">รู้จักเรา</span><span class="lang-en">About FMCGLOBAL</span><span>→</span></a></div>
+        </div>
+        <div class="hero-visual" aria-label="Illustration of connected security and access systems">
+          <div class="showcase">
+            <div class="showcase-bg"></div>
+            <div class="device terminal"><div class="terminal-screen">FMC • ACCESS</div><div class="terminal-key"></div><div class="terminal-base"></div></div>
+            <div class="device camera"></div>
+            <div class="device barrier"></div><div class="device barrier-post"></div>
+            <div class="small-chip"><span class="lang-th">ระบบที่เชื่อมต่อ</span><span class="lang-en">Connected systems</span><b>FMCGLOBAL</b></div>
+          </div>
         </div>
       </div>
-      <div class="hero-art" aria-label="Connected technology systems illustration">
-        <div class="orbit">
-          <div class="orbit-core">FMC<br>GLOBAL</div>
-          <div class="orbit-node node-a"><span data-lang="th">โครงข่าย</span><span data-lang="en">NETWORKS</span></div>
-          <div class="orbit-node node-b"><span data-lang="th">ความปลอดภัย</span><span data-lang="en">SECURITY</span></div>
-          <div class="orbit-node node-c"><span data-lang="th">อาคารอัจฉริยะ</span><span data-lang="en">SMART SPACES</span></div>
-          <div class="orbit-node node-d"><span data-lang="th">การควบคุม</span><span data-lang="en">ACCESS</span></div>
+      <div class="hero-cap"><span><strong>FMCGLOBAL</strong> &nbsp; <span class="lang-th">ระบบที่คิดมาเพื่อการใช้งานจริง</span><span class="lang-en">Systems designed for everyday use</span></span><span>01 — 04</span></div>
+    </section>
+
+    <section class="wrap section" id="services">
+      <div class="section-head">
+        <div><div class="section-label"><span class="lang-th">สินค้าและโซลูชัน</span><span class="lang-en">Solutions & services</span></div><h2><span class="lang-th">เลือกดูตามระบบที่ต้องการ</span><span class="lang-en">Explore by system</span></h2></div>
+        <p><span class="lang-th">รวมเทคโนโลยีที่ช่วยให้พื้นที่ทำงานได้อย่างมีประสิทธิภาพและดูแลจัดการได้ง่ายขึ้น</span><span class="lang-en">Technology that helps spaces work efficiently and stay easier to manage.</span></p>
+      </div>
+      <div class="catalog" id="catalog">
+        <article class="service-card" data-search="network wifi infrastructure เครือข่าย ไวไฟ โครงสร้างพื้นฐาน"><div class="service-art"><span class="art-index">01 / NETWORK</span><div class="art-icon"><svg viewBox="0 0 48 48"><path d="M6 18a27 27 0 0 1 36 0M12 25a18 18 0 0 1 24 0M18 32a9 9 0 0 1 12 0"/><circle cx="24" cy="39" r="2" fill="#e9a34e" stroke="none"/></svg></div></div><div class="service-copy"><h3><span class="lang-th">เครือข่ายและ Wi-Fi</span><span class="lang-en">Network & Wi-Fi</span></h3><p><span class="lang-th">ออกแบบระบบให้ครอบคลุมและเหมาะกับรูปแบบการใช้งาน</span><span class="lang-en">Network coverage planned for your site's real usage.</span></p><a class="service-link" href="#contact"><span class="lang-th">ดูรายละเอียด</span><span class="lang-en">Learn more</span><span>→</span></a></div></article>
+        <article class="service-card" data-search="cctv camera surveillance security กล้องวงจรปิด ความปลอดภัย"><div class="service-art"><span class="art-index">02 / SECURITY</span><div class="art-icon"><svg viewBox="0 0 48 48"><path d="M7 17h25l8 7-8 7H7zM13 31l-3 9M24 31l4 9"/><circle cx="19" cy="24" r="5"/><circle cx="19" cy="24" r="2" fill="#e9a34e" stroke="none"/></svg></div></div><div class="service-copy"><h3><span class="lang-th">กล้องวงจรปิดและความปลอดภัย</span><span class="lang-en">CCTV & security</span></h3><p><span class="lang-th">ดูแลพื้นที่ด้วยระบบกล้องและการจัดการเหตุการณ์</span><span class="lang-en">Video monitoring and event management for safer spaces.</span></p><a class="service-link" href="#contact"><span class="lang-th">ดูรายละเอียด</span><span class="lang-en">Learn more</span><span>→</span></a></div></article>
+        <article class="service-card" data-search="access control fingerprint face card ประตู สแกนใบหน้า ลายนิ้วมือ บัตร"><div class="service-art"><span class="art-index">03 / ACCESS</span><div class="art-icon"><svg viewBox="0 0 48 48"><rect x="10" y="5" width="28" height="38" rx="5"/><rect x="15" y="10" width="18" height="10" rx="2"/><path d="M20 27c0-3 2-5 4-5s4 2 4 5v4M17 30c0-5 3-9 7-9s7 4 7 9M21 36h6"/><circle cx="24" cy="39" r="1" fill="#e9a34e"/></svg></div></div><div class="service-copy"><h3><span class="lang-th">ระบบควบคุมการเข้าออก</span><span class="lang-en">Access control</span></h3><p><span class="lang-th">จัดการสิทธิ์การเข้าออกด้วยบัตร ใบหน้า หรือลายนิ้วมือ</span><span class="lang-en">Manage access with cards, face recognition, or fingerprints.</span></p><a class="service-link" href="#contact"><span class="lang-th">ดูรายละเอียด</span><span class="lang-en">Learn more</span><span>→</span></a></div></article>
+        <article class="service-card" data-search="parking barrier vehicle gate traffic ไม้กั้นรถ ที่จอดรถ จราจร"><div class="service-art"><span class="art-index">04 / PARKING</span><div class="art-icon"><svg viewBox="0 0 48 48"><path d="M8 31h32M11 31V19h26v12M15 19l4-8h10l4 8"/><circle cx="16" cy="33" r="3"/><circle cx="32" cy="33" r="3"/><path d="M14 24h20M23 11V7h18v3"/></svg></div></div><div class="service-copy"><h3><span class="lang-th">ระบบบริหารที่จอดรถ</span><span class="lang-en">Parking systems</span></h3><p><span class="lang-th">ไม้กั้นรถและเทคโนโลยีจัดการทางเข้าออกยานพาหนะ</span><span class="lang-en">Barrier gates and technology for vehicle entry management.</span></p><a class="service-link" href="#contact"><span class="lang-th">ดูรายละเอียด</span><span class="lang-en">Learn more</span><span>→</span></a></div></article>
+        <article class="service-card" data-search="smart building automation home smart system อาคารอัจฉริยะ ระบบอัตโนมัติ"><div class="service-art"><span class="art-index">05 / SMART</span><div class="art-icon"><svg viewBox="0 0 48 48"><path d="M8 42V15l16-9 16 9v27M17 42V28h14v14M13 19h4M23 19h4M33 19h4M13 25h4M33 25h4"/><path d="M24 12v4M22 14h4" stroke="#e9a34e"/></svg></div></div><div class="service-copy"><h3><span class="lang-th">ระบบอาคารอัจฉริยะ</span><span class="lang-en">Smart building systems</span></h3><p><span class="lang-th">เชื่อมอุปกรณ์และระบบอัตโนมัติสำหรับการจัดการอาคาร</span><span class="lang-en">Connect devices and automation for building management.</span></p><a class="service-link" href="#contact"><span class="lang-th">ดูรายละเอียด</span><span class="lang-en">Learn more</span><span>→</span></a></div></article>
+        <article class="service-card" data-search="integration software hikcentral management integration ซอฟต์แวร์ ระบบกลาง เชื่อมต่อ"><div class="service-art"><span class="art-index">06 / INTEGRATION</span><div class="art-icon"><svg viewBox="0 0 48 48"><rect x="6" y="7" width="15" height="13" rx="2"/><rect x="27" y="7" width="15" height="13" rx="2"/><rect x="16" y="29" width="16" height="13" rx="2"/><path d="M13 20v5h22v-5M24 25v4"/></svg></div></div><div class="service-copy"><h3><span class="lang-th">ซอฟต์แวร์และการเชื่อมระบบ</span><span class="lang-en">Software & integration</span></h3><p><span class="lang-th">ให้ซอฟต์แวร์ อุปกรณ์ และข้อมูลทำงานร่วมกันเป็นระบบ</span><span class="lang-en">Bring software, devices, and information into one system.</span></p><a class="service-link" href="#contact"><span class="lang-th">ดูรายละเอียด</span><span class="lang-en">Learn more</span><span>→</span></a></div></article>
+      </div>
+      <p id="no-results" hidden style="color:#778293;font-size:12px;padding:20px 0"><span class="lang-th">ไม่พบโซลูชันที่ตรงกับคำค้น</span><span class="lang-en">No solutions match your search.</span></p>
+    </section>
+
+    <section class="feature-band" id="about">
+      <div class="wrap feature-inner">
+        <div><div class="section-label"><span class="lang-th">เกี่ยวกับ FMCGLOBAL</span><span class="lang-en">About FMCGLOBAL</span></div><h2><span class="lang-th">เทคโนโลยีที่ออกแบบ<br>ให้ทำงานร่วมกัน</span><span class="lang-en">Technology designed<br>to work together</span></h2><p><span class="lang-th">เราเชื่อว่าระบบที่ดีเริ่มจากการเข้าใจพื้นที่และผู้ใช้งาน แล้วเลือกเทคโนโลยีที่เชื่อมต่อกันได้ ดูแลได้ และพร้อมปรับตามความต้องการของโครงการ</span><span class="lang-en">Good systems start with understanding a place and the people who use it. We focus on connected, supportable technology that can adapt to each project's needs.</span></p></div>
+        <div class="feature-points">
+          <div class="point"><span class="point-icon">01</span><span class="lang-th">ออกแบบตามความต้องการจริง</span><span class="lang-en">Planned for real requirements</span></div>
+          <div class="point"><span class="point-icon">02</span><span class="lang-th">เชื่อมต่อหลายระบบ</span><span class="lang-en">Multiple systems connected</span></div>
+          <div class="point"><span class="point-icon">03</span><span class="lang-th">คำนึงถึงการดูแลระยะยาว</span><span class="lang-en">Long-term support considered</span></div>
+          <div class="point"><span class="point-icon">04</span><span class="lang-th">รองรับการต่อยอด</span><span class="lang-en">Ready to grow</span></div>
         </div>
-        <div class="hero-note">SYSTEMS / PEOPLE / PLACES</div>
       </div>
     </section>
 
-    <section class="section" id="solutions">
-      <div class="shell">
-        <div class="section-head">
-          <div><div class="kicker"><span data-lang="th">สิ่งที่เราทำ</span><span data-lang="en">What we do</span></div>
-            <h2 data-lang="th">ระบบที่ดี<br>ทำงานร่วมกัน</h2>
-            <h2 data-lang="en">Better systems<br>work together</h2></div>
-          <p class="section-intro" data-lang="th">เราวางแผนและเชื่อมต่อเทคโนโลยีที่จำเป็นของแต่ละพื้นที่ โดยให้ความสำคัญกับการใช้งานจริง การดูแลระยะยาว และประสบการณ์ของผู้ใช้</p>
-          <p class="section-intro" data-lang="en">We plan and connect the technologies each space needs, with practical use, long-term support, and the people who use them in mind.</p>
-        </div>
-        <div class="cards">
-          <article class="card"><span class="card-no">01 / INFRASTRUCTURE</span><h3><span data-lang="th">เครือข่ายและโครงสร้างพื้นฐาน</span><span data-lang="en">Network & infrastructure</span></h3><p><span data-lang="th">ระบบเครือข่ายและ Wi-Fi ที่ออกแบบให้เหมาะกับพื้นที่และการใช้งาน</span><span data-lang="en">Network and Wi-Fi systems planned around each space and its needs.</span></p></article>
-          <article class="card"><span class="card-no">02 / SECURITY</span><h3><span data-lang="th">ระบบรักษาความปลอดภัย</span><span data-lang="en">Security systems</span></h3><p><span data-lang="th">ระบบกล้องวงจรปิดและการจัดการเหตุการณ์เพื่อการดูแลพื้นที่</span><span data-lang="en">Video surveillance and event management for safer spaces.</span></p></article>
-          <article class="card"><span class="card-no">03 / ACCESS</span><h3><span data-lang="th">ควบคุมการเข้าออก</span><span data-lang="en">Access control</span></h3><p><span data-lang="th">เชื่อมระบบยืนยันตัวตน อุปกรณ์ และซอฟต์แวร์ให้ทำงานร่วมกัน</span><span data-lang="en">Identity, devices, and software working as one coordinated system.</span></p></article>
-          <article class="card"><span class="card-no">04 / SMART SPACES</span><h3><span data-lang="th">เทคโนโลยีอาคารอัจฉริยะ</span><span data-lang="en">Smart building technology</span></h3><p><span data-lang="th">ระบบอัตโนมัติและอุปกรณ์เชื่อมต่อ เพื่อพื้นที่ที่จัดการได้สะดวกขึ้น</span><span data-lang="en">Automation and connected devices that make spaces easier to manage.</span></p></article>
-        </div>
-      </div>
-    </section>
-
-    <div class="about" id="about">
-      <section class="shell section">
-        <div class="about-grid">
-          <div>
-            <div class="kicker"><span data-lang="th">แนวทางของเรา</span><span data-lang="en">Our approach</span></div>
-            <p class="statement" data-lang="th">เทคโนโลยีควรทำให้การทำงาน <span>ง่ายขึ้น ปลอดภัยขึ้น และต่อยอดได้</span></p>
-            <p class="statement" data-lang="en">Technology should make work <span>simpler, safer, and ready to grow.</span></p>
-          </div>
-          <div class="principles">
-            <div class="principle"><strong><span data-lang="th">เริ่มจากความต้องการ</span><span data-lang="en">Start with the need</span></strong><span data-lang="th">ทำความเข้าใจเป้าหมายและบริบทของแต่ละโครงการ</span><span data-lang="en">Understand each project's goals and context.</span></div>
-            <div class="principle"><strong><span data-lang="th">ออกแบบให้ทำงานร่วมกัน</span><span data-lang="en">Design to work together</span></strong><span data-lang="th">วางระบบโดยคำนึงถึงการเชื่อมต่อและการใช้งาน</span><span data-lang="en">Plan for integration and day-to-day usability.</span></div>
-            <div class="principle"><strong><span data-lang="th">คำนึงถึงการดูแล</span><span data-lang="en">Plan for support</span></strong><span data-lang="th">ให้ความสำคัญกับการตรวจสอบและการบำรุงรักษา</span><span data-lang="en">Make monitoring and maintenance part of the plan.</span></div>
-            <div class="principle"><strong><span data-lang="th">พร้อมเติบโต</span><span data-lang="en">Built to evolve</span></strong><span data-lang="th">เลือกแนวทางที่ขยายหรือปรับเปลี่ยนได้ในอนาคต</span><span data-lang="en">Choose solutions that can adapt as needs change.</span></div>
-          </div>
+    <div class="insights" id="knowledge">
+      <section class="wrap section">
+        <div class="section-head"><div><div class="section-label"><span class="lang-th">คลังความรู้</span><span class="lang-en">Knowledge center</span></div><h2><span class="lang-th">เรื่องระบบที่ควรรู้</span><span class="lang-en">Technology, explained</span></h2></div><p><span class="lang-th">แนวคิดเบื้องต้นเพื่อช่วยวางแผนระบบให้เหมาะกับอาคารและองค์กร</span><span class="lang-en">Useful starting points for planning systems for buildings and organizations.</span></p></div>
+        <div class="stories">
+          <article class="story"><div class="story-top"><span>NETWORK / 01</span></div><div class="story-body"><small><span class="lang-th">เครือข่าย</span><span class="lang-en">NETWORKS</span></small><h3><span class="lang-th">เริ่มวางแผนระบบ Wi-Fi สำหรับอาคารอย่างไร</span><span class="lang-en">Planning Wi-Fi for a building</span></h3><p><span class="lang-th">สำรวจพื้นที่ รูปแบบการใช้งาน และจำนวนผู้ใช้ก่อนเลือกอุปกรณ์</span><span class="lang-en">Start with the space, usage patterns, and expected number of users.</span></p></div></article>
+          <article class="story"><div class="story-top"><span>SECURITY / 02</span></div><div class="story-body"><small><span class="lang-th">ความปลอดภัย</span><span class="lang-en">SECURITY</span></small><h3><span class="lang-th">เลือกตำแหน่งกล้องให้ครอบคลุมจุดสำคัญ</span><span class="lang-en">Placing cameras around key areas</span></h3><p><span class="lang-th">กำหนดพื้นที่เป้าหมายและมุมมองที่ต้องการก่อนติดตั้ง</span><span class="lang-en">Define priority areas and viewing angles before installation.</span></p></div></article>
+          <article class="story"><div class="story-top"><span>ACCESS / 03</span></div><div class="story-body"><small><span class="lang-th">การควบคุมการเข้าออก</span><span class="lang-en">ACCESS CONTROL</span></small><h3><span class="lang-th">ระบบควบคุมการเข้าออกเชื่อมกับอะไรได้บ้าง</span><span class="lang-en">What can access control connect to?</span></h3><p><span class="lang-th">ทำความเข้าใจอุปกรณ์ ซอฟต์แวร์ และข้อมูลที่ต้องทำงานร่วมกัน</span><span class="lang-en">Understand how devices, software, and operational data fit together.</span></p></div></article>
         </div>
       </section>
     </div>
 
-    <section class="shell section contact" id="contact">
-      <div><div class="kicker"><span data-lang="th">เริ่มต้นพูดคุย</span><span data-lang="en">Start a conversation</span></div>
-        <h2 data-lang="th">มีโครงการในใจไหม?</h2><h2 data-lang="en">Have a project in mind?</h2>
-        <p><span data-lang="th">ติดต่อทีม FMCGLOBAL เพื่อพูดคุยเกี่ยวกับความต้องการและแนวทางที่เหมาะกับโครงการของคุณ</span><span data-lang="en">Talk with the FMCGLOBAL team about your needs and the right approach for your project.</span></p></div>
-      <a class="button" href="mailto:"><span data-lang="th">ติดต่อทีมงาน</span><span data-lang="en">Contact the team</span><span aria-hidden="true">↗</span></a>
+    <section class="wrap contact" id="contact">
+      <div class="contact-card"><div><div class="section-label"><span class="lang-th">ติดต่อทีมงาน</span><span class="lang-en">Contact the team</span></div><h2><span class="lang-th">กำลังวางแผนโครงการอยู่หรือไม่?</span><span class="lang-en">Planning a project?</span></h2><p><span class="lang-th">สอบถามเกี่ยวกับระบบและโซลูชันของ FMCGLOBAL ได้ที่ทีมงาน</span><span class="lang-en">Talk with the FMCGLOBAL team about systems and project solutions.</span></p></div><div class="contact-note"><span class="lang-th">ข้อมูลโทรศัพท์และอีเมลจะเพิ่มหลังยืนยัน</span><span class="lang-en">Phone and email details will be added after confirmation.</span></div></div>
     </section>
   </main>
-
-  <footer><div class="shell footer-row"><span class="footer-brand">FMCGLOBAL</span><span>© <span id="year"></span> FMCGLOBAL</span><span><span data-lang="th">ออกแบบและเชื่อมต่อเทคโนโลยีอย่างมีความหมาย</span><span data-lang="en">Technology, thoughtfully connected.</span></span></div></footer>
+  <footer><div class="wrap"><div class="footer-top"><div><div class="footer-brand">FMCGLOBAL</div><p class="footer-copy"><span class="lang-th">เชื่อมเทคโนโลยี เครือข่าย ความปลอดภัย และระบบอาคาร สำหรับโครงการที่ต้องการโซลูชันที่ทำงานร่วมกัน</span><span class="lang-en">Connecting technology, networks, security, and building systems for projects that need solutions that work together.</span></p></div><div><span class="lang-th">ประเทศไทย</span><span class="lang-en">Thailand</span></div></div><div class="footer-bottom"><span>© <span id="year"></span> FMCGLOBAL</span><span><span class="lang-th">สงวนลิขสิทธิ์</span><span class="lang-en">All rights reserved</span></span></div></div></footer>
   <script>
-    const toggle=document.getElementById("language-toggle");
-    toggle.addEventListener("click",()=>{const lang=document.body.lang==="th"?"en":"th";document.body.lang=lang;document.documentElement.lang=lang;toggle.textContent=lang==="th"?"EN":"TH";toggle.setAttribute("aria-label",lang==="th"?"Switch to English":"เปลี่ยนเป็นภาษาไทย")});
+    const langButton=document.getElementById("language-toggle");
+    langButton.addEventListener("click",()=>{const english=document.body.classList.toggle("lang-en");document.body.classList.toggle("lang-th",!english);document.documentElement.lang=english?"en":"th";langButton.textContent=english?"TH":"EN";langButton.setAttribute("aria-label",english?"Switch to Thai":"Switch to English");document.getElementById("search-input").placeholder=english?"Search products and solutions":"ค้นหาสินค้าและโซลูชัน"});
+    const form=document.getElementById("solution-search");
+    const input=document.getElementById("search-input");
+    const cards=[...document.querySelectorAll(".service-card")];
+    const noResults=document.getElementById("no-results");
+    function filterCards(){const term=input.value.trim().toLocaleLowerCase();let shown=0;cards.forEach(card=>{const match=!term||card.dataset.search.toLocaleLowerCase().includes(term)||card.innerText.toLocaleLowerCase().includes(term);card.hidden=!match;if(match)shown++});noResults.hidden=shown>0}
+    form.addEventListener("submit",event=>{event.preventDefault();filterCards();document.getElementById("services").scrollIntoView({behavior:"smooth"})});
+    input.addEventListener("input",filterCards);
+    const menuButton=document.getElementById("menu-toggle");const nav=document.getElementById("main-nav");menuButton.addEventListener("click",()=>{const open=nav.classList.toggle("open");menuButton.setAttribute("aria-expanded",String(open))});nav.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{nav.classList.remove("open");menuButton.setAttribute("aria-expanded","false")}));
     document.getElementById("year").textContent=new Date().getFullYear();
   </script>
 </body>
